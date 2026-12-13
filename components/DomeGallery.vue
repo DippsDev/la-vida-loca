@@ -38,14 +38,14 @@ function normalizeMedia(pool: ImageItem[]): MediaEntry[] {
   return pool.map((image) => {
     if (typeof image === 'string') {
       const isVideo = /\.(mp4|webm|ogg)(\?|$)/i.test(image)
-      return { src: image, alt: '', type: isVideo ? 'video' : 'image' }
+      return { src: image, alt: '', type: isVideo ? 'video' as const : 'image' as const }
     }
     const inferredVideo = image.type === 'video'
       || /\.(mp4|webm|ogg)(\?|$)/i.test(image.src || '')
     return {
       src: image.src || '',
       alt: image.alt || '',
-      type: inferredVideo ? 'video' : 'image',
+      type: inferredVideo ? 'video' as const : 'image' as const,
     }
   }).filter(item => item.src)
 }

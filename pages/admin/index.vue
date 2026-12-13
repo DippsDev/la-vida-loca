@@ -20,7 +20,7 @@ const notes = ref<HouseNote[]>([])
 const filter = ref<FilterTab>('ALL')
 const query = ref('')
 const loading = ref(true)
-const updatingId = ref<string | null>(null)
+const updatingId = ref<number | string | null>(null)
 const fetchError = ref('')
 const demoMode = ref(false)
 let channel: RealtimeChannel | null = null
@@ -109,7 +109,7 @@ function upsertLocal(row: JoinRequest) {
   requests.value = next
 }
 
-function removeLocal(id: string) {
+function removeLocal(id: number) {
   requests.value = requests.value.filter(r => r.id !== id)
 }
 
@@ -231,7 +231,7 @@ async function clearMinor(address: string) {
   removeMinor(address)
 }
 
-async function setStatus(id: string, status: Extract<RequestStatus, 'APPROVED' | 'REJECTED'>) {
+async function setStatus(id: number, status: Extract<RequestStatus, 'APPROVED' | 'REJECTED'>) {
   updatingId.value = id
 
   if (demoMode.value) {
@@ -298,7 +298,7 @@ onMounted(async () => {
           upsertLocal(payload.new as JoinRequest)
         }
         else if (payload.eventType === 'DELETE') {
-          removeLocal((payload.old as { id: string }).id)
+          removeLocal((payload.old as { id: number }).id)
         }
       },
     )

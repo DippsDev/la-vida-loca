@@ -1,6 +1,6 @@
 export type RequestStatus = 'PENDING' | 'APPROVED' | 'REJECTED'
 
-export interface JoinRequest {
+export type JoinRequest = {
   id: number
   first_name: string
   surname: string
@@ -27,7 +27,7 @@ export type JoinRequestUpdate = {
   status?: RequestStatus
 }
 
-export interface MinorFlag {
+export type MinorFlag = {
   email: string
   first_name: string | null
   surname: string | null
@@ -37,7 +37,7 @@ export interface MinorFlag {
 
 export type HouseNoteKind = 'feedback' | 'bug'
 
-export interface HouseNote {
+export type HouseNote = {
   id: number
   kind: HouseNoteKind
   body: string
