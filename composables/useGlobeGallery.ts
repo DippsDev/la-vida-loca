@@ -1,8 +1,3 @@
-export {
-  GALLERY_IMAGES,
-  GLOBE_TILE_SOURCES,
-} from '~/utils/galleryPlaceholders'
-
 export function useGlobeGallery() {
   const showVeil = useState('globe-show-veil', () => false)
   const veilOut = useState('globe-veil-out', () => false)

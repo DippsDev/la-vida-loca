@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { GALLERY_IMAGES, GLOBE_TILE_SOURCES, useGlobeGallery } from '~/composables/useGlobeGallery'
+import { GALLERY_IMAGES, GLOBE_TILE_SOURCES } from '~/utils/galleryPlaceholders'
+import { useGlobeGallery } from '~/composables/useGlobeGallery'
 
 const route = useRoute()
 
